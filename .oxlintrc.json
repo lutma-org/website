@@ -1,8 +1,28 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  "plugins": ["typescript", "oxc", "unicorn", "react", "jsx-a11y"],
+  "ignorePatterns": ["**/node_modules/**", "**/dist/**", "**/dist-ssr/**", "**/coverage/**"],
+  "options": {
+    "reportUnusedDisableDirectives": "warn"
+  },
   "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-async-promise-executor": "error",
+    "no-debugger": "error",
+    "no-throw-literal": "warn",
+    "typescript/consistent-type-imports": "warn",
+    "typescript/no-explicit-any": "warn",
+    "react/rules-of-hooks": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.{jsx,tsx}"],
+      "rules": {
+        "react/jsx-key": "error",
+        "react/button-has-type": "warn",
+        "react/no-danger": "warn",
+        "react/only-export-components": ["warn", { "allowConstantExport": true }]
+      }
+    }
+  ]
 }

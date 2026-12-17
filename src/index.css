@@ -1,7 +1,11 @@
 @import 'tailwindcss';
 
-/* light-dark(Lutma Light, Lutma Dark) */
+/* Lutma design tokens */
 @theme static {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', sans-serif;
+  --font-brand: 'Pacifico', cursive;
+  --font-mono: 'JetBrains Mono Variable', monospace;
+
   --color-background: light-dark(#f9e8ad, #21170f);
   --color-background-muted: light-dark(#f3e1b9, #2d2018);
 
@@ -54,7 +58,7 @@
   --color-border: light-dark(#a08056, #957c59);
 }
 
-/* Keep variant utilities in sync with the root color scheme. */
+/* Theme variants */
 @custom-variant light {
   &:where(:root[data-theme='light'], :root[data-theme='light'] *) {
     @slot;
@@ -86,20 +90,18 @@
 }
 
 @layer base {
+  /* Document */
   :root {
-    --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-    --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-    --mono: ui-monospace, Consolas, monospace;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
 
-    font: 18px/145% var(--sans);
-    letter-spacing: 0.18px;
     color-scheme: light dark;
     color: var(--color-foreground);
     background: var(--color-background);
-    font-synthesis: none;
+
     text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 
     @media (max-width: 1024px) {
       font-size: 16px;
@@ -114,68 +116,102 @@
     color-scheme: dark;
   }
 
-  #root {
-    width: 1126px;
-    max-width: 100%;
-    margin: 0 auto;
-    text-align: center;
-    border-inline: 1px solid var(--color-border);
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
-  }
-
   body {
     margin: 0;
   }
 
+  /* Application layout */
+  #root {
+    width: 78%;
+    max-width: 1920px;
+    min-height: 100svh;
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    border-inline: 1px solid var(--color-border);
+
+    @media (max-width: 1024px) {
+      width: 92%;
+    }
+
+    @media (max-width: 640px) {
+      width: 100%;
+      border-inline: none;
+    }
+  }
+
+  /* Typography */
   h1,
-  h2 {
-    font-family: var(--heading);
-    font-weight: 500;
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     color: var(--color-foreground-bright);
   }
 
   h1 {
-    font-size: 56px;
-    letter-spacing: -1.68px;
-    margin: 32px 0;
-    @media (max-width: 1024px) {
-      font-size: 36px;
-      margin: 20px 0;
-    }
+    font-family: var(--font-brand);
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 400;
+    line-height: 1.3;
   }
 
   h2 {
-    font-size: 24px;
-    line-height: 118%;
-    letter-spacing: -0.24px;
-    margin: 0 0 8px;
-    @media (max-width: 1024px) {
-      font-size: 20px;
-    }
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-size: 1rem;
+    font-weight: 600;
   }
 
   p {
-    margin: 0;
-    font-size: 1.0625rem;
     line-height: 1.6;
-    letter-spacing: normal;
   }
 
+  /* Code and terminal output */
   code,
-  .counter {
-    font-family: var(--mono);
-    display: inline-flex;
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  :not(pre) > code {
+    padding: 0.15em 0.4em;
     border-radius: 4px;
     color: var(--color-foreground-bright);
+    background: var(--color-surface-muted);
   }
 
-  code {
-    font-size: 15px;
-    line-height: 135%;
-    padding: 4px 8px;
+  pre {
+    padding: 1rem;
+    overflow-x: auto;
+    border-radius: 6px;
+    line-height: 1.6;
+    color: var(--color-foreground-bright);
     background: var(--color-surface-muted);
+  }
+
+  pre code {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
   }
 }

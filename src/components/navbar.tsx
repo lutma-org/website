@@ -1,11 +1,16 @@
-type Page = {
-  label: string;
-  href: string;
-};
+import { Link } from '@tanstack/react-router';
+
+import type { FileRoutesByTo } from '../routeTree.gen.ts';
+
+type Page =
+  | { label: string; href: keyof FileRoutesByTo; external?: false }
+  | { label: string; href: string; external: true };
 
 type NavBarProps = {
   pages: Page[];
 };
+
+const linkClass = 'block rounded-md p-2 hover:bg-surface-bright';
 
 function NavBar({ pages }: NavBarProps) {
   return (
@@ -15,9 +20,20 @@ function NavBar({ pages }: NavBarProps) {
       <ul className="flex flex-col gap-2">
         {pages.map(page => (
           <li key={page.href}>
-            <a href={page.href} className="block rounded-md p-2 hover:bg-surface-bright">
-              {page.label}
-            </a>
+            {page.external ? (
+              <a href={page.href} className={linkClass}>
+                {page.label}
+              </a>
+            ) : (
+              <Link
+                to={page.href}
+                className={linkClass}
+                activeOptions={{ exact: true, includeSearch: false }}
+                activeProps={{ className: 'bg-surface-bright text-info' }}
+              >
+                {page.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>

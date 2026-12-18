@@ -33,9 +33,9 @@
   --color-error-muted: light-dark(#f3d8d0, #482923);
   --color-error-bright: light-dark(#c43d40, #ffc0b7);
 
-  --color-info: light-dark(#285e80, #96c3e0);
-  --color-info-muted: light-dark(#dce9f0, #243a49);
-  --color-info-bright: light-dark(#397ea5, #b9ddf3);
+  --color-info: light-dark(#205276, #85b8da);
+  --color-info-muted: light-dark(#d5e4ee, #203544);
+  --color-info-bright: light-dark(#2e6a90, #aed4ee);
 
   --color-success: light-dark(#28613b, #8bcd9b);
   --color-success-muted: light-dark(#dde9d5, #293e2a);

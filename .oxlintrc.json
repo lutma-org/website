@@ -1,7 +1,13 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "oxc", "unicorn", "react", "jsx-a11y"],
-  "ignorePatterns": ["**/node_modules/**", "**/dist/**", "**/dist-ssr/**", "**/coverage/**"],
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/dist-ssr/**",
+    "**/coverage/**",
+    "src/routeTree.gen.ts"
+  ],
   "options": {
     "reportUnusedDisableDirectives": "warn"
   },

@@ -14,10 +14,10 @@ const linkClass = 'block rounded-md p-2 hover:bg-surface-bright';
 
 function NavBar({ pages }: NavBarProps) {
   return (
-    <nav className="flex min-h-[65svh] flex-col gap-6 self-center rounded-md border border-border bg-surface p-4">
+    <nav className="flex flex-col gap-3 border-b border-border bg-surface p-4 md:gap-6 md:border-r md:border-b-0">
       <h1 className="text-center font-brand text-4xl text-primary">Lutma</h1>
 
-      <ul className="flex flex-col gap-2">
+      <ul className="flex flex-wrap justify-center gap-2 md:flex-col md:justify-start">
         {pages.map(page => (
           <li key={page.href}>
             {page.external ? (

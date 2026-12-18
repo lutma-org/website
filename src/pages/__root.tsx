@@ -5,7 +5,7 @@ import NavBar from '../components/navbar.tsx';
 export const Route = createRootRoute({
   component: function RootLayout() {
     return (
-      <div className="grid min-h-screen grid-cols-[12rem_minmax(0,1fr)] gap-4 bg-background p-4 text-foreground">
+      <div className="flex min-h-screen flex-col bg-background text-foreground md:grid md:grid-cols-[12rem_minmax(0,1fr)]">
         <NavBar
           pages={[
             { label: 'Home', href: '/' },
@@ -15,7 +15,7 @@ export const Route = createRootRoute({
           ]}
         />
 
-        <main className="min-w-0 p-4">
+        <main className="min-w-0 p-4 md:p-8">
           <Outlet />
         </main>
       </div>

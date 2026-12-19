@@ -20,6 +20,7 @@
     "**/dist-ssr/**",
     "**/coverage/**",
     "src/routeTree.gen.ts",
-    "aube-lock.yaml"
+    "aube-lock.yaml",
+    "mise.lock"
   ]
 }

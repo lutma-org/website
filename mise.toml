@@ -1,3 +1,6 @@
 [tools]
 aube = "2"
 node = "lts-lithium"
+
+[settings]
+lockfile = true

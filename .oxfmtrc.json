@@ -16,11 +16,12 @@
   "sortPackageJson": false,
   "ignorePatterns": [
     "**/node_modules/**",
+    "**/.pixi/**",
     "**/dist/**",
     "**/dist-ssr/**",
     "**/coverage/**",
     "src/routeTree.gen.ts",
     "aube-lock.yaml",
-    "mise.lock"
+    "pixi.lock"
   ]
 }

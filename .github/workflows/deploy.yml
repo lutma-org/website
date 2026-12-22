@@ -25,29 +25,29 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup mise
-        uses: jdx/mise-action@v5
+      - name: Setup Pixi
+        uses: prefix-dev/setup-pixi@v0.11.4
         with:
-          version: 2026.12.13
-          cache: false
+          locked: true
+          cache: true
 
       - name: Install dependencies
-        run: aube ci
+        run: pixi run --as-is aube ci
 
       - name: Lint
-        run: aube run --no-install lint
+        run: pixi run --as-is lint
 
       - name: Check formatting
-        run: aube run --no-install fmt:check
+        run: pixi run --as-is fmt:check
 
       - name: Build website
-        run: aube run --no-install build
+        run: pixi run --as-is build
 
       - name: Verify build output
         run: test -f dist/index.html
 
       - name: Deploy to Cloudflare Workers
-        run: aube exec --no-install wrangler deploy
+        run: pixi run --as-is aube exec --no-install wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -1,0 +1,17 @@
+[workspace]
+authors = ["Emcho0 <emir.kusundzija@gmail.com>"]
+channels = ['conda-forge']
+name = "website"
+platforms = ["win-64", "linux-64", "osx-64"]
+version = "0.1.0"
+
+[tasks]
+dev = "aube dev"
+build = "aube build"
+lint = "aube lint"
+fmt = "aube fmt"
+"fmt:check" = "aube run fmt:check"
+
+[dependencies]
+nodejs = "==26.15.1"
+aube = "==2.13.0"

@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+<h1 align="center">Website for Lutma</h1>
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The website for [Lutma](https://github.com/lutma-org/lutma), a modular environment manager.
+It gathers key information about the project and shows the status of its modules.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Requirements
 
-## React Compiler
+- [Pixi](https://pixi.sh) - version 0.87.0 or higher
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Getting started
 
-## Expanding the Oxlint configuration
+Clone the repository and install the dependencies:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pixi install --locked
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Start the development server:
+
+```bash
+pixi run dev
+```
+
+### Development tasks
+
+| Command              | Description                  |
+| -------------------- | ---------------------------- |
+| `pixi run dev`       | Start the development server |
+| `pixi run build`     | Build the website            |
+| `pixi run lint`      | Check for linting issues     |
+| `pixi run fmt`       | Format the code              |
+| `pixi run fmt:check` | Check formatting             |

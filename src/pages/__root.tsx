@@ -10,6 +10,7 @@ export const Route = createRootRoute({
           pages={[
             { label: 'Home', href: '/' },
             { label: 'Docs', href: '/docs' },
+            { label: 'Development', href: '/development' },
             { label: 'Installation', href: '/installation' },
             { label: 'About', href: '/about' },
           ]}

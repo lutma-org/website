@@ -4,57 +4,71 @@ export const Route = createFileRoute('/docs')({
   component: function Docs() {
     return (
       <div className="max-w-3xl space-y-4">
-        <h2>Developing Lutma</h2>
+        <h2>Themes</h2>
         <p>
-          Lutma is under active development, so for now you run it from source. You need Git,{' '}
-          <a className="underline" href="https://pixi.sh">
-            Pixi
-          </a>{' '}
-          on Windows the MSVC toolchain. Pixi installs the required Rust version.
+          Add, apply and remove colour schemes for Windows Terminal. Theme commands currently work
+          on Windows only.
         </p>
-
-        <h3>Windows</h3>
-        <p>
-          Install Visual Studio Build Tools with the “Desktop development with C++” workload. It
-          provides the MSVC compiler and linker, which Pixi does not install.
-        </p>
-
-        <h3>Linux</h3>
-        <p>Pixi installs GCC as a dependency of Rust.</p>
-
-        <h3>Set up the workspace</h3>
-        <pre>
-          <code>{`git clone https://github.com/lutma-org/lutma.git
-cd lutma
-pixi install --locked`}</code>
-        </pre>
-
-        <h3>Check your changes</h3>
-        <p>
-          Run these before you commit. <code>pixi task list</code> shows all available tasks.
-        </p>
-        <pre>
-          <code>{`pixi run fmt
-pixi run lint
-pixi run cargo test --workspace`}</code>
-        </pre>
-
-        <h2>Testing Lutma</h2>
         <div role="note" className="rounded-md border-l-4 border-warn bg-warn-muted p-4">
-          <strong className="text-warn">Warning:</strong> Lutma is not feature-complete. Theme
-          commands such as <code>add</code>, <code>apply</code> and <code>remove</code> exist, but
-          they are not fully reliable yet. Use them with caution and back up your app settings
-          first.
+          <strong className="text-warn">Early stage:</strong> back up your Windows Terminal settings
+          before you apply or remove a theme.
         </div>
-        <h3>Command line</h3>
+
+        <h3 className="pt-4">Theme registry</h3>
+        <p>
+          The list of available themes is part of Lutma itself. This website does not host it.
+          Colour schemes are downloaded from the theme’s GitHub repository when you add them.
+        </p>
+        <p>
+          The registry currently lives in <code>ports.toml</code> and contains Catppuccin Latte,
+          Frappé, Macchiato and Mocha. It is being moved to JSON.
+        </p>
+
+        <h3 className="pt-4">Add a theme</h3>
+        <p>
+          Run the command without arguments to choose a theme, its variants and the application from
+          a menu.
+        </p>
         <pre>
-          <code>pixi run cargo run -p lutma-cli -- --help</code>
+          <code>lutma theme add</code>
+        </pre>
+        <p>You can also name the theme directly.</p>
+        <pre>
+          <code>lutma theme add catppuccin:mocha --app wt</code>
         </pre>
 
-        <h3>Graphical interface</h3>
+        <h3 className="pt-4">Apply a theme</h3>
+        <p>
+          Sets an installed theme as the default colour scheme for your Windows Terminal profiles.
+        </p>
         <pre>
-          <code>pixi run cargo run -p lutma-gui</code>
+          <code>lutma theme apply catppuccin:mocha --app wt</code>
         </pre>
+
+        <h3 className="pt-4">List and remove themes</h3>
+        <pre>
+          <code>{`lutma theme list
+lutma theme list --installed
+lutma theme remove catppuccin:mocha --app wt`}</code>
+        </pre>
+        <p>
+          If you remove the theme that is set as the default, Windows Terminal switches back to
+          Campbell.
+        </p>
+
+        <p>
+          The examples use <code>lutma</code>. When running from source, replace it with{' '}
+          <code>pixi run cargo run -p lutma-cli --</code>.
+        </p>
+
+        <h2 className="pt-6">Packages</h2>
+        <p>Coming soon.</p>
+
+        <h2 className="pt-6">Fonts</h2>
+        <p>Coming soon.</p>
+
+        <h2 className="pt-6">Community</h2>
+        <p>Coming soon.</p>
       </div>
     );
   },

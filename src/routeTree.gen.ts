@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './pages/__root';
 import { Route as HomeRouteImport } from './pages/home';
 import { Route as AboutRouteImport } from './pages/about';
+import { Route as DevelopmentRouteImport } from './pages/development';
 import { Route as DocsRouteImport } from './pages/docs';
 import { Route as InstallationRouteImport } from './pages/installation';
 
@@ -22,6 +23,11 @@ const HomeRoute = HomeRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const DevelopmentRoute = DevelopmentRouteImport.update({
+  id: '/development',
+  path: '/development',
   getParentRoute: () => rootRouteImport,
 } as any);
 const DocsRoute = DocsRouteImport.update({
@@ -38,12 +44,14 @@ const InstallationRoute = InstallationRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof HomeRoute;
   '/about': typeof AboutRoute;
+  '/development': typeof DevelopmentRoute;
   '/docs': typeof DocsRoute;
   '/installation': typeof InstallationRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof HomeRoute;
   '/about': typeof AboutRoute;
+  '/development': typeof DevelopmentRoute;
   '/docs': typeof DocsRoute;
   '/installation': typeof InstallationRoute;
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof HomeRoute;
   '/about': typeof AboutRoute;
+  '/development': typeof DevelopmentRoute;
   '/docs': typeof DocsRoute;
   '/installation': typeof InstallationRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/about' | '/docs' | '/installation';
+  fullPaths: '/' | '/about' | '/development' | '/docs' | '/installation';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/about' | '/docs' | '/installation';
-  id: '__root__' | '/' | '/about' | '/docs' | '/installation';
+  to: '/' | '/about' | '/development' | '/docs' | '/installation';
+  id: '__root__' | '/' | '/about' | '/development' | '/docs' | '/installation';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   HomeRoute: typeof HomeRoute;
   AboutRoute: typeof AboutRoute;
+  DevelopmentRoute: typeof DevelopmentRoute;
   DocsRoute: typeof DocsRoute;
   InstallationRoute: typeof InstallationRoute;
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/about';
       fullPath: '/about';
       preLoaderRoute: typeof AboutRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/development': {
+      id: '/development';
+      path: '/development';
+      fullPath: '/development';
+      preLoaderRoute: typeof DevelopmentRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/docs': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   HomeRoute: HomeRoute,
   AboutRoute: AboutRoute,
+  DevelopmentRoute: DevelopmentRoute,
   DocsRoute: DocsRoute,
   InstallationRoute: InstallationRoute,
 };

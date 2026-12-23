@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 
 import type { FileRoutesByTo } from '../routeTree.gen.ts';
+import ThemeToggle from './theme-toggle.tsx';
 
 type Page =
   | { label: string; href: keyof FileRoutesByTo; external?: false }
@@ -37,6 +38,8 @@ function NavBar({ pages }: NavBarProps) {
           </li>
         ))}
       </ul>
+
+      <ThemeToggle />
     </nav>
   );
 }

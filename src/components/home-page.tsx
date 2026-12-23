@@ -20,10 +20,10 @@ function HomePage() {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-5">
             <Link
-              to="/installation"
+              to="/development"
               className="rounded-md bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-bright"
             >
-              Installation
+              Build from source
             </Link>
             <Link
               to="/docs"
